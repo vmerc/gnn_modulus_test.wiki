@@ -142,5 +142,3 @@ create_dgl_dataset_chunked(
 ```
 
 ---
-
-[[Home](https://chatgpt.com/c/Home)](Home) • [[Prise en main](https://chatgpt.com/c/Getting-Started)](Getting-Started) • [[API](https://chatgpt.com/c/API)](API)
