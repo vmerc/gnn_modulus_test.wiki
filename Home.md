@@ -2,6 +2,5 @@
 
 Bienvenue !
 
-- [Prise en main](Getting-Started)
 - [Générer le dataset TELEMAC → DGL](Dataset-Generation)
 - [Utiliser les données générées](Dataset-Use)
