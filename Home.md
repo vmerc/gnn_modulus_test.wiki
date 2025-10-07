@@ -3,4 +3,5 @@
 Bienvenue !
 
 - [Générer le dataset TELEMAC → DGL](Dataset-Generation)
-- [Utiliser les données générées](Dataset-Use)
+- [Utiliser les données générées](Dataset-Utilisation)
+- [Modèle de base](MeshGraphNet)
