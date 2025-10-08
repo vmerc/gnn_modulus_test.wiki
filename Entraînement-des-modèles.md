@@ -2,48 +2,49 @@
 <h2>1) Le fichier YAML — structure et champs importants</h2>
 <p>Un exemple représentatif est <code inline="">bin/conf/Config1Group3ShortMultiscale.yaml</code>.<br>
 Les clés essentielles qu’on y trouve (valeurs illustratives) :</p>
-<pre><code class="language-yaml"># Répertoire de run (Hydra)
+```yaml
+# Répertoire de run (Hydra)
 hydra:
   job:
     chdir: true
   run:
     dir: ./new_dataset/
 
-# --- Données ---
-data_dir: /.../Mesh2_base.bin                 # fichier *_base.bin (graphe statique)
+# Données
+data_dir: /abs/path/to/Mesh2_base.bin
 dynamic_dir:
-  - /.../Group_3_peak_1000_0_0-80_interpolated.pkl
-  - /.../Group_3_peak_1200_0_0-80_interpolated.pkl
-  # ... (liste de .pkl sources)
+  - /abs/path/to/Group_3_peak_1000_0_0-80_interpolated.pkl
+  - /abs/path/to/Group_3_peak_1200_0_0-80_interpolated.pkl
+  # ...
 
-# --- Entraînement ---
+# Entraînement
 batch_size: 1
 epochs: 2001
-lr: 0.0005
-lr_decay_rate: 0.999995                      # décroissance expo par epoch
-num_input_features: 9                        # ndata['x'] (6 statiques + 3 dynamiques)
-num_output_features: 3                       # cible nodale Δh,Δu,Δv
-num_edge_features: 3                         # edata['x'] (dx, dy, ||Δ||)
+lr: 5.0e-4
+lr_decay_rate: 0.999995
+num_input_features: 9      # ndata['x'] = 6 statiques + 3 dynamiques
+num_output_features: 3     # cible nodale: Δh, Δu, Δv
+num_edge_features: 3       # edata['x'] = dx, dy, ||Δ||
 
-# --- Modèle / variantes multi-échelles (si utilisé) ---
+# Modèle / multi-échelles (si utilisé)
 mp_layers_fine: 1
 mp_layers_coarse: 10
 mp_layers_trans: 1
 do_concat_trick: true
 num_processor_checkpoint_segments: 0
 
-# --- Perf / runtime ---
+# Runtime
 use_apex: true
 amp: true
 jit: false
 num_dataloader_workers: 1
-ckpt_path: "/.../new_tests_Group3/config_short_multiscale"
+ckpt_path: /abs/path/to/new_tests_Group3/config_short_multiscale
 
-# --- Maillages (si reprojection / multi-échelles) ---
-mesh_coarse_path: "/.../Mesh16_corrige.slf"
-mesh_fine_path:   "/.../Mesh2_corrige.slf"
-coarse_graph_path:"/.../Mesh16_base.bin"
-</code></pre>
+# Maillages (si reprojection / multi-échelles)
+mesh_coarse_path: /abs/path/to/Mesh16_corrige.slf
+mesh_fine_path:   /abs/path/to/Mesh2_corrige.slf
+coarse_graph_path: /abs/path/to/Mesh16_base.bin
+```
 <ul>
 <li>
 <p><code inline="">data_dir</code> pointe vers le <strong>graphe statique</strong> <code inline="">*_base.bin</code> (maillage + <code inline="">ndata['static']=[N,6]</code>, <code inline="">edata['x']=[E,3]</code>).</p>
