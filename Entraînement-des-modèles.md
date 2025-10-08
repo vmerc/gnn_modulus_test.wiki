@@ -1,7 +1,8 @@
 <h1>Entraînement piloté par un fichier <strong>conf</strong> (Hydra)</h1>
 <h2>1) Le fichier YAML — structure et champs importants</h2>
-<p>Un exemple représentatif est <code inline="">bin/conf/Config1Group3ShortMultiscale.yaml</code>.<br>
 Les clés essentielles qu’on y trouve (valeurs illustratives) :</p>
+
+
 ```yaml
 # Répertoire de run (Hydra)
 hydra:
@@ -45,6 +46,8 @@ mesh_coarse_path: /abs/path/to/Mesh16_corrige.slf
 mesh_fine_path:   /abs/path/to/Mesh2_corrige.slf
 coarse_graph_path: /abs/path/to/Mesh16_base.bin
 ```
+
+
 <ul>
 <li>
 <p><code inline="">data_dir</code> pointe vers le <strong>graphe statique</strong> <code inline="">*_base.bin</code> (maillage + <code inline="">ndata['static']=[N,6]</code>, <code inline="">edata['x']=[E,3]</code>).</p>
